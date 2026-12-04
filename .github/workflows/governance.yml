@@ -3,6 +3,8 @@
 # 新闸全部 enforce 起步；存量 workflow 的 W1–W3 用 scripts/data/workflows_baseline.json 棘轮收编（只降不升）。
 name: governance
 on:
+  # 合并队列（道哥 #70485）：队列把 PR 临时合到默认分支上再跑必过项，没有这个触发器每张 PR 都会在队列里超时。
+  merge_group:
   pull_request:
   push:
     branches: [main]
